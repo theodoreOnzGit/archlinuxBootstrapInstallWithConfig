@@ -30,8 +30,10 @@ function chineseAdd {
 echo "chineseAdd --> installs firefox chinese,fonts and adds the locale"
 
 function japaneseAdd {
-	pacInstall fcitx-mozc \
-		fcitx-configtool fcitx-im 
+	pacInstall fcitx5-mozc \
+		fcitx5-configtool fcitx5-im 
+	sudo sed -i 's/#ja_JP.UTF-8/ja_JP.UTF-8/g' /etc/locale.gen
+	sudo locale-gen
 }
 echo "japaneseAdd --> installs firefox japanese,fonts and adds the locale"
 
