@@ -1,0 +1,3 @@
+[submodule "Config1_developmentEnvironment/Config1_developmentEnvironment/neovideConfig"]
+	path = Config1_developmentEnvironment/Config1_developmentEnvironment/neovideConfig
+	url = https://github.com/theodoreOnzGit/neovideConfig.git
