@@ -118,3 +118,47 @@ function autoInstallNetwork {
 
 echo "autoInstallNetwork [hostname] --> installs and setups up network with all above"
 echo "scripts"
+
+# Display network interfaces, IP addresses, subnets,
+# routes, DNS servers and active NetworkManager profiles.
+#
+# Read-only. Does not change network configuration.
+
+function networkDiagnose {
+    echo ""
+    echo "=== Network Diagnostics ==="
+
+    echo ""
+    echo "[1] Network interfaces and IPv4 addresses"
+    ip -4 -br addr
+
+    echo ""
+    echo "[2] IPv4 routing table"
+    ip -4 route
+
+    echo ""
+    echo "[3] Active NetworkManager connections"
+    nmcli connection show --active
+
+    echo ""
+    echo "[4] Gateway, DNS and search domains"
+    nmcli -f \
+        GENERAL.DEVICE,IP4.ADDRESS,IP4.GATEWAY,IP4.DNS,IP4.DOMAIN \
+        device show
+
+    echo ""
+    echo "[5] Default route"
+    ip -4 route show default
+
+    echo ""
+    echo "[6] NetworkManager service status"
+    systemctl is-active NetworkManager
+
+    echo ""
+    echo "=== Diagnostics Complete ==="
+}
+
+echo ""
+echo "networkDiagnose --> displays IPv4 addresses, subnets,"
+echo "routing tables, DNS servers, search domains and"
+echo "active NetworkManager connections without changing settings"
